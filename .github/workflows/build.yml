@@ -11,6 +11,7 @@ jobs:
           distribution: temurin
       - name: Unzip and build
         run: |
+          curl -fL -o Sonixly-source.zip https://github.com/adityamali0/Sonixly/releases/download/Sonixly/Sonixly-source.zip
           unzip -q Sonixly-source.zip
           cd Sonixly
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
