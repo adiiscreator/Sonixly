@@ -16,7 +16,7 @@ jobs:
           STORE_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEY_ALIAS: sonixly
         run: |
-          U=https://github.com/adityamali0/Sonixly/releases/download/Sonixly
+          U=https://github.com/adiiscreator/Sonixly/releases/download/Sonixly
           curl -fL -O $U/Sonixly-source.zip.part001 -O $U/Sonixly-source.zip.part002
           cat Sonixly-source.zip.part001 Sonixly-source.zip.part002 > Sonixly-source.zip
           unzip -q Sonixly-source.zip
