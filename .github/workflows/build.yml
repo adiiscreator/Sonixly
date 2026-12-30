@@ -10,6 +10,11 @@ jobs:
           java-version: '21'
           distribution: temurin
       - name: Unzip and build
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: sonixly
         run: |
           U=https://github.com/adityamali0/Sonixly/releases/download/Sonixly
           curl -fL -O $U/Sonixly-source.zip.part001 -O $U/Sonixly-source.zip.part002
@@ -17,12 +22,11 @@ jobs:
           unzip -q Sonixly-source.zip
           cd Sonixly
           rm -f app/google-services.json
+          echo "$KEYSTORE_BASE64" | base64 -d > keystore.jks
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;28.2.13676358"
-          mkdir -p $HOME/.android
-          keytool -genkeypair -keystore $HOME/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug" -keyalg RSA -validity 10000
           chmod +x gradlew
-          ./gradlew assembleUniversalFossDebug
+          ./gradlew assembleUniversalFossRelease
       - uses: actions/upload-artifact@v4
         with:
           name: Sonixly-APK
