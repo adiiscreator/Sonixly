@@ -1,4 +1,4 @@
-name: Build Sonixly APK
+name: Build Sonilix APK
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -18,11 +18,11 @@ jobs:
           APP_VERSION_NAME: '1.4.17'
           APP_VERSION_CODE: '178'
         run: |
-          U=https://github.com/adiiscreator/Sonixly/releases/download/Sonixly
-          curl -fL -O $U/Sonixly-source.zip.part001 -O $U/Sonixly-source.zip.part002
-          cat Sonixly-source.zip.part001 Sonixly-source.zip.part002 > Sonixly-source.zip
-          unzip -q Sonixly-source.zip
-          cd Sonixly
+          U=https://github.com/${{ github.repository }}/releases/download/Sonilix
+          curl -fL -O $U/Sonilix-source.zip.part001 -O $U/Sonilix-source.zip.part002
+          cat Sonilix-source.zip.part001 Sonilix-source.zip.part002 > Sonilix-source.zip
+          unzip -q Sonilix-source.zip
+          cd Sonilix
           rm -f app/google-services.json
           echo "$KEYSTORE_BASE64" | base64 -d > keystore.jks
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
@@ -31,5 +31,5 @@ jobs:
           ./gradlew assembleUniversalFossRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: Sonixly-APK
-          path: Sonixly/app/build/outputs/apk/**/*.apk
+          name: Sonilix-APK
+          path: Sonilix/app/build/outputs/apk/**/*.apk
