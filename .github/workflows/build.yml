@@ -15,8 +15,8 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           STORE_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEY_ALIAS: sonixly
-          APP_VERSION_NAME: '1.4.18'
-          APP_VERSION_CODE: '179'
+          APP_VERSION_NAME: '1.4.17'
+          APP_VERSION_CODE: '178'
         run: |
           U=https://github.com/adiiscreator/Sonixly/releases/download/Sonixly
           curl -fL -O $U/Sonixly-source.zip.part001 -O $U/Sonixly-source.zip.part002
